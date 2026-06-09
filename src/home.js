@@ -1,0 +1,34 @@
+// Home screen: a catalogue of available tests. Selecting one launches it.
+import { tests } from './tests/index.js';
+
+export function renderHome(onSelect) {
+  const app = document.getElementById('app');
+  const cards = tests
+    .map(
+      (t) => `
+      <button class="test-card" data-id="${t.id}">
+        <span class="test-card-main">
+          <span class="test-card-title">${t.title}</span>
+          <span class="test-card-tagline">${t.tagline}</span>
+          <span class="test-card-meta">${t.meta || ''}</span>
+        </span>
+        ${t.badge ? `<span class="test-badge">${t.badge}</span>` : ''}
+        <span class="test-card-go" aria-hidden="true">→</span>
+      </button>`
+    )
+    .join('');
+
+  app.innerHTML = `
+    <section class="screen home">
+      <header class="home-head">
+        <h1>IQme</h1>
+        <p class="sub">Quick cognitive tests that run right here in your browser.</p>
+      </header>
+      <div class="test-list">${cards}</div>
+      <p class="home-foot">For educational and entertainment use — not clinical assessments.</p>
+    </section>`;
+
+  app.querySelectorAll('.test-card').forEach((el) => {
+    el.addEventListener('click', () => onSelect(el.dataset.id));
+  });
+}
