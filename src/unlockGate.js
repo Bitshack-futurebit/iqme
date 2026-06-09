@@ -3,8 +3,11 @@
 //
 // By design this is a soft value-exchange, NOT enforcement: none of the three can
 // be technically verified (and we don't try to), so a player can pick whatever
-// they like and still get through. We just want them to choose one. Once they've
-// unlocked once on this device we remember it and never gate them again.
+// they like and still get through. We just want them to choose one.
+//
+// Unlock rules: giving an email OR donating grants a PERMANENT unlock — every
+// future result, on any test, is then free. Sharing only reveals the CURRENT
+// result, so share-only players are asked again every time they finish a test.
 import qrcode from 'qrcode-generator';
 import { showEmailForm } from './emailGate.js';
 
@@ -17,16 +20,19 @@ const SHARE_TEXT = 'I just took a cognitive test on IQme — see how you compare
 const UNLOCK_KEY = 'iqme.unlocked';
 
 // ── Unlock state ──────────────────────────────────────────────────────────────
-export const hasUnlocked = () => !!localStorage.getItem(UNLOCK_KEY);
-const markUnlocked = () => localStorage.setItem(UNLOCK_KEY, '1');
+// The permanent unlock is granted ONLY by the email and donate paths.
+export const hasPermanentUnlock = () => !!localStorage.getItem(UNLOCK_KEY);
+const markPermanentUnlock = () => localStorage.setItem(UNLOCK_KEY, '1');
 
 // ── Chooser (the gate's first screen) ────────────────────────────────────────
-// onUnlock() is called once any of the three paths completes.
+// onUnlock() reveals the score. Email/donate also remember the player forever;
+// share just reveals this one result.
 export function showUnlockGate(testTitle, onUnlock) {
-  const done = () => {
-    markUnlocked();
+  const unlockForever = () => {
+    markPermanentUnlock();
     onUnlock();
   };
+  const revealOnce = () => onUnlock();
   const app = document.getElementById('app');
   app.innerHTML = `
     <section class="screen gate">
@@ -38,7 +44,7 @@ export function showUnlockGate(testTitle, onUnlock) {
           <span class="gate-option-icon">⚡</span>
           <span class="gate-option-main">
             <span class="gate-option-title">Donate via Lightning</span>
-            <span class="gate-option-desc">Send any amount, anonymously</span>
+            <span class="gate-option-desc">Any amount — unlocks every result</span>
           </span>
           <span class="gate-option-go" aria-hidden="true">→</span>
         </button>
@@ -46,7 +52,7 @@ export function showUnlockGate(testTitle, onUnlock) {
           <span class="gate-option-icon">🔗</span>
           <span class="gate-option-main">
             <span class="gate-option-title">Share the app</span>
-            <span class="gate-option-desc">Tell a friend who'd enjoy it</span>
+            <span class="gate-option-desc">Quick share — unlocks this one result</span>
           </span>
           <span class="gate-option-go" aria-hidden="true">→</span>
         </button>
@@ -54,7 +60,7 @@ export function showUnlockGate(testTitle, onUnlock) {
           <span class="gate-option-icon">✉️</span>
           <span class="gate-option-main">
             <span class="gate-option-title">Get it by email</span>
-            <span class="gate-option-desc">We'll send your result</span>
+            <span class="gate-option-desc">Unlocks every result</span>
           </span>
           <span class="gate-option-go" aria-hidden="true">→</span>
         </button>
@@ -63,9 +69,9 @@ export function showUnlockGate(testTitle, onUnlock) {
 
   const back = () => showUnlockGate(testTitle, onUnlock);
   const actions = {
-    donate: () => showDonate(done, back),
-    share: () => showShare(done, back),
-    email: () => showEmailForm(testTitle, done, back)
+    donate: () => showDonate(unlockForever, back), // permanent
+    share: () => showShare(revealOnce, back), //        this result only
+    email: () => showEmailForm(testTitle, unlockForever, back) // permanent
   };
   app.querySelectorAll('.gate-option').forEach((el) => {
     el.addEventListener('click', () => actions[el.dataset.action]());

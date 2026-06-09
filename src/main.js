@@ -4,7 +4,7 @@ import { initJsPsych } from 'jspsych';
 import './style.css';
 import { getTest } from './tests/index.js';
 import { renderHome } from './home.js';
-import { hasUnlocked, showUnlockGate, appendShareButton } from './unlockGate.js';
+import { hasPermanentUnlock, showUnlockGate, appendShareButton } from './unlockGate.js';
 import { flushPendingEmails } from './emailGate.js';
 
 // Send any addresses that were captured while offline on a previous visit.
@@ -33,8 +33,9 @@ function launchTest(testId) {
         });
         appendShareButton();
       };
-      // First-time players hit the unlock gate; returning players go straight through.
-      if (hasUnlocked()) reveal();
+      // Players who gave an email or donated are unlocked forever; everyone else
+      // (incl. share-only) sees the chooser again on every result.
+      if (hasPermanentUnlock()) reveal();
       else showUnlockGate(test.title, reveal);
     }
   });
