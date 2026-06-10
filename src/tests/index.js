@@ -6,7 +6,8 @@
 // The home screen and router pick it up automatically — no other changes needed.
 import { matrixTest } from './matrix.js';
 import { worldviewTest } from './worldview.js';
+import { baiTest } from './bai.js';
 
-export const tests = [matrixTest, worldviewTest];
+export const tests = [matrixTest, worldviewTest, baiTest];
 
 export const getTest = (id) => tests.find((t) => t.id === id);

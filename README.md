@@ -34,6 +34,7 @@ self-contained module. `main.js` is just a router (home ↔ run test ↔ results
 | `src/tests/index.js` | **Test registry** — the array of available tests |
 | `src/tests/matrix.js` | The Matrix Reasoning test (its jsPsych timeline + results call) |
 | `src/tests/worldview.js` | The Worldview Compass test (30-item Likert scale, self-contained scoring + results) |
+| `src/tests/bai.js` | The Bitcoin Alignment Index (54-item, 8-dimension Likert; weighted 0–100 score, archetype + report) |
 | `src/items.js` | Procedural matrix item bank + distractor generation (deterministic) |
 | `src/svg.js` | Renders cells / grids / options as inline SVG (incl. shapes & arrows) |
 | `src/scoring.js` | Raw → z → IQ-style score, percentile, confidence band (**placeholder norms**) |
