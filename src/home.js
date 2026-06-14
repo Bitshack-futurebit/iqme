@@ -25,7 +25,7 @@ export function renderHome(onSelect) {
         <p class="sub">Quick cognitive tests that run right here in your browser.</p>
       </header>
       <div class="test-list">${cards}</div>
-      <p class="home-foot">For educational and entertainment use — not clinical assessments.</p>
+      <p class="home-foot">For educational and entertainment use — not clinical assessments.<br><a href="https://bitshack.co.za/dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Built by BitShack Dev</a></p>
     </section>`;
 
   app.querySelectorAll('.test-card').forEach((el) => {
