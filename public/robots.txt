@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Email sign-up endpoint, not a page.
+Disallow: /save-email.php
