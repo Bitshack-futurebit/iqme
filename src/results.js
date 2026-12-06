@@ -16,6 +16,8 @@ function drawBellCurve(canvas, iq, ciLow, ciHigh) {
   const loIq = 55;
   const hiIq = 145;
   const xFor = (v) => padX + ((v - loIq) / (hiIq - loIq)) * (cssW - 2 * padX);
+  // The page's accent (style.css), so the marker reads in both light and dark.
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#38bdf8';
 
   // Standard-normal curve shape, scaled to the canvas.
   const peak = 1 / Math.sqrt(2 * Math.PI);
@@ -31,8 +33,10 @@ function drawBellCurve(canvas, iq, ciLow, ciHigh) {
   for (let v = ciLow; v <= ciHigh; v += 1) ctx.lineTo(xFor(v), yFor(v));
   ctx.lineTo(xFor(ciHigh), baseY);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = accent;
   ctx.fill();
+  ctx.globalAlpha = 1;
 
   // The curve.
   ctx.beginPath();
@@ -59,13 +63,13 @@ function drawBellCurve(canvas, iq, ciLow, ciHigh) {
 
   // User marker.
   const mx = xFor(iq);
-  ctx.strokeStyle = '#38bdf8';
+  ctx.strokeStyle = accent;
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(mx, yFor(iq));
   ctx.lineTo(mx, baseY);
   ctx.stroke();
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(mx, yFor(iq), 5, 0, Math.PI * 2);
   ctx.fill();

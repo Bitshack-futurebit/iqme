@@ -1,5 +1,6 @@
 // Home screen: a catalogue of available tests. Selecting one launches it.
 import { tests } from './tests/index.js';
+import { themeToggleMarkup, toggleTheme } from './theme.js';
 
 export function renderHome(onSelect) {
   const app = document.getElementById('app');
@@ -19,6 +20,7 @@ export function renderHome(onSelect) {
     .join('');
 
   app.innerHTML = `
+    ${themeToggleMarkup}
     <section class="screen home">
       <header class="home-head">
         <h1>IQme</h1>
@@ -31,4 +33,5 @@ export function renderHome(onSelect) {
   app.querySelectorAll('.test-card').forEach((el) => {
     el.addEventListener('click', () => onSelect(el.dataset.id));
   });
+  app.querySelector('[data-theme-toggle]').addEventListener('click', toggleTheme);
 }

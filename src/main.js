@@ -6,6 +6,9 @@ import { getTest } from './tests/index.js';
 import { renderHome } from './home.js';
 import { hasPermanentUnlock, showUnlockGate, appendShareButton } from './unlockGate.js';
 import { flushPendingEmails } from './emailGate.js';
+import { followSystemTheme } from './theme.js';
+
+followSystemTheme();
 
 // Send any addresses that were captured while offline on a previous visit.
 flushPendingEmails();
