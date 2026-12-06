@@ -43,7 +43,7 @@ export const matrixTest = {
   title: 'Matrix Reasoning',
   tagline: 'Spot the hidden rule and complete each grid.',
   badge: 'IQ-style',
-  meta: `${items.length} puzzles · ~12 min`,
+  meta: `${items.length} puzzles, about 12 minutes`,
 
   build(jsPsych) {
     const timeline = [];
@@ -53,7 +53,7 @@ export const matrixTest = {
         `<h2>How it works</h2>
          <p>Each puzzle shows a 3 × 3 grid of shapes that follows a hidden rule. One cell is blank.</p>
          <p>Work out the rule, then choose the option that belongs in the blank cell.</p>
-         <p>Let’s try one for practice — it won’t be scored.</p>`,
+         <p>Let’s try one for practice. It won’t be scored.</p>`,
         'Try a practice puzzle'
       )
     );
@@ -67,7 +67,7 @@ export const matrixTest = {
         const ok = last && last.correct;
         return `<div class="screen info">
           <h2>${ok ? 'Correct ✓' : 'Good effort'}</h2>
-          <p>${ok ? 'That’s exactly the idea.' : 'No problem — the real puzzles work the same way.'}</p>
+          <p>${ok ? 'That’s exactly the idea.' : 'No problem. The real puzzles work the same way.'}</p>
           <p>The scored test starts next. Take your time; up to 45 seconds per puzzle.</p>
         </div>`;
       },

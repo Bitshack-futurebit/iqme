@@ -59,13 +59,13 @@ const QUESTIONS = [
 
 // Classification bands (inclusive ranges over the -60..+60 total).
 const BANDS = [
-  { min: 41, max: 60, title: 'Strong Rules / Sovereignty / Bitcoin Worldview', blurb: 'You strongly favour fixed rules, decentralization, scarcity and long-term thinking, and you are deeply skeptical of concentrated power.' },
-  { min: 21, max: 40, title: 'Moderate Rules / Decentralization Preference', blurb: 'You lean clearly toward decentralization, predictable rules and limits on concentrated power.' },
-  { min: 6, max: 20, title: 'Slight Decentralization Preference', blurb: 'You tilt toward rules-based, decentralized systems — but pragmatically rather than absolutely.' },
-  { min: -5, max: 5, title: 'Mixed / Pragmatic / Inconsistent', blurb: 'Your answers balance rules and discretion. You weigh things case by case rather than from a fixed stance.' },
-  { min: -20, max: -6, title: 'Slight Centralized Management Preference', blurb: 'You lean slightly toward central coordination, flexibility and trust in institutions.' },
-  { min: -40, max: -21, title: 'Moderate Fiat / Institutional Trust Preference', blurb: 'You favour capable institutions, discretion and flexible central management.' },
-  { min: -60, max: -41, title: 'Strong Fiat / Expert Management Worldview', blurb: 'You strongly trust expert-led institutions and flexible, centrally-managed systems.' }
+  { min: 41, max: 60, title: 'Strong rules / sovereignty / Bitcoin worldview', blurb: 'You strongly favour fixed rules, decentralization, scarcity and long-term thinking, and you are deeply skeptical of concentrated power.' },
+  { min: 21, max: 40, title: 'Moderate rules / decentralization preference', blurb: 'You lean clearly toward decentralization, predictable rules and limits on concentrated power.' },
+  { min: 6, max: 20, title: 'Slight decentralization preference', blurb: 'You tilt toward rules-based, decentralized systems, but pragmatically rather than absolutely.' },
+  { min: -5, max: 5, title: 'Mixed / pragmatic / inconsistent', blurb: 'Your answers balance rules and discretion. You weigh things case by case rather than from a fixed stance.' },
+  { min: -20, max: -6, title: 'Slight centralized management preference', blurb: 'You lean slightly toward central coordination, flexibility and trust in institutions.' },
+  { min: -40, max: -21, title: 'Moderate fiat / institutional trust preference', blurb: 'You favour capable institutions, discretion and flexible central management.' },
+  { min: -60, max: -41, title: 'Strong fiat / expert management worldview', blurb: 'You strongly trust expert-led institutions and flexible, centrally-managed systems.' }
 ];
 
 const bandFor = (total) => BANDS.find((b) => total >= b.min && total <= b.max) || BANDS[3];
@@ -94,7 +94,7 @@ export const worldviewTest = {
   title: 'Worldview Compass',
   tagline: 'Rules & decentralization vs. discretion & central management.',
   badge: 'Values',
-  meta: `${QUESTIONS.length} statements · ~6 min`,
+  meta: `${QUESTIONS.length} statements, about 6 minutes`,
 
   build() {
     const timeline = [
@@ -103,7 +103,7 @@ export const worldviewTest = {
         stimulus: `<div class="screen info">
           <h2>Worldview Compass</h2>
           <p>${QUESTIONS.length} statements about how systems and society should work. There are no right answers.</p>
-          <p>Answer honestly with your first instinct — the questions measure underlying assumptions, not opinions about any specific topic.</p>
+          <p>Answer honestly with your first instinct. The questions measure underlying assumptions, not opinions about any specific topic.</p>
         </div>`,
         choices: ['Start'],
         button_html: (choice) => `<button class="primary-btn">${choice}</button>`,
@@ -131,14 +131,14 @@ export const worldviewTest = {
           <div class="spectrum-marker" style="left:${pct}%"></div>
         </div>
         <div class="spectrum-ends">
-          <span>Fiat · Institutional</span>
-          <span>Bitcoin · Sovereign</span>
+          <span>Fiat and institutional</span>
+          <span>Bitcoin and sovereign</span>
         </div>
         <p class="band-blurb">${band.blurb}</p>
         <p class="disclaimer">
           A reflective, <strong>for-fun</strong> profile of underlying assumptions on a single
-          axis — not a political label, diagnosis, or judgement. Range −60 to +60. Your result
-          stays on your device — we only store the email address you choose to share.
+          axis. It is not a political label, diagnosis or judgement. Range −60 to +60. Your result
+          stays on your device. We only store the email address you choose to share.
         </p>
         <button id="retake" class="primary-btn">Take it again</button>
         <button id="home" class="secondary-btn">All tests</button>

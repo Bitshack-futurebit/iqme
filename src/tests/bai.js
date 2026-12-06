@@ -15,13 +15,13 @@ import htmlButtonResponse from '@jspsych/plugin-html-button-response';
 
 // 1–7 response scale, shown top → bottom. The numeric value is index + 1.
 const LIKERT = [
-  '1 · Strongly disagree',
-  '2 · Disagree',
-  '3 · Slightly disagree',
-  '4 · Neutral',
-  '5 · Slightly agree',
-  '6 · Agree',
-  '7 · Strongly agree'
+  '<span class="likert-num">1</span>Strongly disagree',
+  '<span class="likert-num">2</span>Disagree',
+  '<span class="likert-num">3</span>Slightly disagree',
+  '<span class="likert-num">4</span>Neutral',
+  '<span class="likert-num">5</span>Slightly agree',
+  '<span class="likert-num">6</span>Agree',
+  '<span class="likert-num">7</span>Strongly agree'
 ];
 
 // Each question: { text, dim (0–7), reverse }. `dim` indexes DIMENSIONS below.
@@ -96,9 +96,9 @@ const QUESTIONS = [
 const DIMENSIONS = [
   {
     key: 'time', name: 'Time Preference & Self-Discipline', weight: 0.17,
-    high: 'Strong future orientation — you weight long-term outcomes and delayed gratification heavily.',
+    high: 'Strong future orientation: you weight long-term outcomes and delayed gratification heavily.',
     mid: 'A balance of present enjoyment and future planning, decided case by case.',
-    low: 'A present-focused lean — flexibility and immediate outcomes carry more weight for you.'
+    low: 'A present-focused lean: flexibility and immediate outcomes carry more weight for you.'
   },
   {
     key: 'rules', name: 'Rules vs Discretion', weight: 0.16,
@@ -109,7 +109,7 @@ const DIMENSIONS = [
   {
     key: 'institutions', name: 'Institutional Skepticism', weight: 0.13,
     high: 'You are notably skeptical of central institutions and wary of how their power evolves.',
-    mid: 'You trust institutions conditionally — useful, but not above scrutiny.',
+    mid: 'You trust institutions conditionally: useful, but not above scrutiny.',
     low: 'You broadly trust large central institutions to manage complexity and act in good faith.'
   },
   {
@@ -149,30 +149,30 @@ const ARCHETYPES = [
   {
     min: 0, max: 29, name: 'Fiat Dependence Archetype', subtitle: 'The System Reliant Executor',
     overview:
-      'Your responses describe someone who works comfortably within established systems and trusts that large, capable institutions are the right bodies to manage complexity. You tend to see central coordination as a feature rather than a flaw: when problems are big, you want competent organisations with the authority and flexibility to act. This is an executor’s worldview — you are oriented toward operating effectively inside the structures that already exist, rather than redesigning or stepping outside them. ' +
-      'You likely place real value on convenience, stability and the safety nets that intermediaries provide. Delegating custody, decision-making and risk to trusted institutions feels sensible, not naïve — it frees your attention for the things you actually want to do. Where others see fragility in concentrated systems, you are more inclined to see expertise, scale and the ability to respond quickly when circumstances demand it. ' +
+      'Your responses describe someone who works comfortably within established systems and trusts that large, capable institutions are the right bodies to manage complexity. You tend to see central coordination as a feature rather than a flaw: when problems are big, you want competent organisations with the authority and flexibility to act. This is an executor’s worldview. You are oriented toward operating effectively inside the structures that already exist, rather than redesigning or stepping outside them. ' +
+      'You likely place real value on convenience, stability and the safety nets that intermediaries provide. Delegating custody, decision-making and risk to trusted institutions feels sensible, not naïve. It frees your attention for the things you actually want to do. Where others see fragility in concentrated systems, you are more inclined to see expertise, scale and the ability to respond quickly when circumstances demand it. ' +
       'This orientation has clear strengths. You are adaptable inside complex organisations, you cooperate well with rules set by others, and you are unlikely to burn energy fighting systems that mostly work. You take a pragmatic view: if a service is reliable and convenient, the philosophical question of who controls it matters less than whether it does its job. ' +
-      'The trade-off is exposure. A worldview built on institutional reliance is only as safe as the institutions themselves, and it can underweight what happens when incentives drift, rules change, or access is withdrawn. The BAI frames this not as a deficiency but as a tendency — a particular bet about where safety comes from. Many people in this band are simply optimising for a busy life, and that is a legitimate strategy. The questions worth sitting with are quieter ones: how much of your resilience depends on others continuing to behave well, and where a little more personal control might be worth a little less convenience.',
+      'The trade-off is exposure. A worldview built on institutional reliance is only as safe as the institutions themselves, and it can underweight what happens when incentives drift, rules change, or access is withdrawn. The BAI frames this not as a deficiency but as a tendency: a particular bet about where safety comes from. Many people in this band are simply optimising for a busy life, and that is a legitimate strategy. The questions worth sitting with are quieter ones: how much of your resilience depends on others continuing to behave well, and where a little more personal control might be worth a little less convenience.',
     money: {
       savings: 'Comfortable using mainstream financial products and credit; saving is shaped more by convenience than by a long-horizon accumulation strategy.',
       risk: 'You prefer the perceived safety of established providers and are wary of going it alone.',
       trust: 'High confidence that institutions will safeguard your interests and manage complexity well.',
-      ownership: 'You favour custodied, intermediated ownership — convenience and recoverability over direct control.'
+      ownership: 'You favour custodied, intermediated ownership: convenience and recoverability over direct control.'
     },
-    strengths: ['Adapts smoothly within complex organisations and rules', 'Pragmatic and low-friction — doesn’t fight systems that work', 'Comfortable delegating to specialists and trusted services', 'Cooperative and stable in structured environments'],
+    strengths: ['Adapts smoothly within complex organisations and rules', 'Pragmatic and low-friction, without fighting systems that work', 'Comfortable delegating to specialists and trusted services', 'Cooperative and stable in structured environments'],
     blindspots: ['Resilience depends on institutions continuing to behave well', 'Single points of failure if access or rules change', 'May underweight incentive drift and counterparty risk', 'Convenience can quietly crowd out personal control'],
-    path: 'A natural next step is the Institutional Trust Archetype — keeping the trust in structure, but starting to ask which functions are worth holding more directly.'
+    path: 'A natural next step is the Institutional Trust Archetype: keeping the trust in structure, but starting to ask which functions are worth holding more directly.'
   },
   {
     min: 30, max: 44, name: 'Institutional Trust Archetype', subtitle: 'The Structured Participant',
     overview:
-      'Your responses describe a structured participant — someone who values order, predictability and the steadying role that institutions play, while keeping a measure of healthy scrutiny. You are not uncritical of authority, but your default is that well-run systems and capable organisations are usually worth trusting. You like clear rules, defined processes and the sense that someone competent is accountable for the whole. ' +
-      'This is a stabilising worldview. You tend to be reliable, rule-respecting and good at operating within frameworks others have built. You appreciate that complex societies need coordination, and you’re willing to accept some loss of personal autonomy in exchange for efficiency, scale and shared safety nets. At the same time, you are beginning to notice the seams — that institutions can prioritise their own continuity, that emergencies get used to justify expanded power, and that rules are not always applied evenly. ' +
+      'Your responses describe a structured participant: someone who values order, predictability and the steadying role that institutions play, while keeping a measure of healthy scrutiny. You are not uncritical of authority, but your default is that well-run systems and capable organisations are usually worth trusting. You like clear rules, defined processes and the sense that someone competent is accountable for the whole. ' +
+      'This is a stabilising worldview. You tend to be reliable, rule-respecting and good at operating within frameworks others have built. You appreciate that complex societies need coordination, and you’re willing to accept some loss of personal autonomy in exchange for efficiency, scale and shared safety nets. At the same time, you are beginning to notice the seams: that institutions can prioritise their own continuity, that emergencies get used to justify expanded power, and that rules are not always applied evenly. ' +
       'Your strengths are consistency and constructive participation. You can be trusted to follow through, to respect commitments, and to improve systems from the inside rather than abandoning them. You bring a temperament that organisations depend on: cooperative, dependable and oriented toward stability over disruption. ' +
-      'The tendency to watch for is over-trust — assuming that because a system is large and established, its incentives are aligned with yours. Your own answers hint at an awareness of this tension: you value rules and equal treatment, yet still lean toward central management when stakes are high. The growth edge here is selective skepticism: keeping faith in good structures while learning to distinguish institutions that earn trust from those that merely assume it. None of this is framed as right or wrong — it’s a profile of where you currently place your confidence, and how evenly.',
+      'The tendency to watch for is over-trust: assuming that because a system is large and established, its incentives are aligned with yours. Your own answers hint at an awareness of this tension: you value rules and equal treatment, yet still lean toward central management when stakes are high. The growth edge here is selective skepticism: keeping faith in good structures while learning to distinguish institutions that earn trust from those that merely assume it. None of this is framed as right or wrong. It’s a profile of where you currently place your confidence, and how evenly.',
     money: {
       savings: 'Disciplined within conventional vehicles; you save steadily through trusted, regulated channels.',
-      risk: 'Moderate and stability-seeking — you prefer well-understood, lower-variance options.',
+      risk: 'Moderate and stability-seeking: you prefer well-understood, lower-variance options.',
       trust: 'Generally high trust in institutions, tempered by a growing eye for accountability.',
       ownership: 'Mostly intermediated ownership, with early curiosity about holding some things more directly.'
     },
@@ -183,14 +183,14 @@ const ARCHETYPES = [
   {
     min: 45, max: 55, name: 'Hybrid Rationalist Archetype', subtitle: 'The Adaptive Balancer',
     overview:
-      'Your responses place you near the centre of the index — the mark of an adaptive balancer who resists fixed ideological positions. You don’t reflexively trust institutions, nor do you reflexively reject them; you evaluate each case on its merits. Sometimes central coordination is clearly the better tool, sometimes local autonomy and self-reliance are, and you’re comfortable holding both ideas without forcing a resolution. ' +
+      'Your responses place you near the centre of the index, the mark of an adaptive balancer who resists fixed ideological positions. You don’t reflexively trust institutions, nor do you reflexively reject them; you evaluate each case on its merits. Sometimes central coordination is clearly the better tool, sometimes local autonomy and self-reliance are, and you’re comfortable holding both ideas without forcing a resolution. ' +
       'This is a pragmatic, reality-tested worldview. You weigh trade-offs explicitly: efficiency against resilience, convenience against control, rules against discretion. You can argue both sides credibly, which makes you a useful translator between people who hold stronger, opposite convictions. You tend to update your views when evidence changes, and you’re suspicious of anyone selling certainty in either direction. ' +
-      'Your strengths are flexibility, nuance and intellectual honesty. You’re unlikely to be captured by a single narrative, and you can adopt the right structure for the situation rather than the structure your tribe prefers. In a world that rewards loud, simple positions, your willingness to say “it depends” — and mean it — is genuinely valuable. ' +
-      'The trade-off is that balance can shade into indecision, and breadth into a lack of commitment. A worldview with no anchor can be pushed around by whoever framed the question last, and the constant weighing of options has real costs in time and conviction. Your own pattern of answers shows this: clear leanings on some dimensions, deliberate neutrality on others. The question worth sitting with is where, beneath the case-by-case reasoning, your non-negotiables actually lie — the few principles you would not trade away even when the pragmatic calculation says you could. Naming those doesn’t make you less adaptive; it gives your adaptability a centre to flex around.',
+      'Your strengths are flexibility, nuance and intellectual honesty. You’re unlikely to be captured by a single narrative, and you can adopt the right structure for the situation rather than the structure your tribe prefers. In a world that rewards loud, simple positions, your willingness to say “it depends” (and mean it) is genuinely valuable. ' +
+      'The trade-off is that balance can shade into indecision, and breadth into a lack of commitment. A worldview with no anchor can be pushed around by whoever framed the question last, and the constant weighing of options has real costs in time and conviction. Your own pattern of answers shows this: clear leanings on some dimensions, deliberate neutrality on others. The question worth sitting with is where, beneath the case-by-case reasoning, your non-negotiables actually lie: the few principles you would not trade away even when the pragmatic calculation says you could. Naming those doesn’t make you less adaptive; it gives your adaptability a centre to flex around.',
     money: {
-      savings: 'A diversified, pragmatic mix — you spread savings across approaches rather than committing to one philosophy.',
+      savings: 'A diversified, pragmatic mix: you spread savings across approaches rather than committing to one philosophy.',
       risk: 'Balanced and context-driven; risk appetite shifts with the situation, not a fixed doctrine.',
-      trust: 'Conditional trust — institutions and individuals both earn it case by case.',
+      trust: 'Conditional trust: institutions and individuals both earn it case by case.',
       ownership: 'A blend of custodied and self-held assets, chosen for fit rather than ideology.'
     },
     strengths: ['Evaluates each situation on its merits', 'Updates views as evidence changes', 'Translates between opposing camps', 'Resistant to single-narrative capture'],
@@ -200,53 +200,53 @@ const ARCHETYPES = [
   {
     min: 56, max: 70, name: 'Sovereignty Seeker Archetype', subtitle: 'The Emerging Self-Custodian',
     overview:
-      'Your responses describe an emerging self-custodian — someone who has begun to favour personal control, direct responsibility and independence from intermediaries. You increasingly see that convenience often carries a hidden cost in autonomy, and you’re willing to accept some friction to hold more of your own decisions, assets and risk directly. The instinct to ask “what happens if the institution behind this changes its mind?” is becoming a default rather than an afterthought. ' +
+      'Your responses describe an emerging self-custodian: someone who has begun to favour personal control, direct responsibility and independence from intermediaries. You increasingly see that convenience often carries a hidden cost in autonomy, and you’re willing to accept some friction to hold more of your own decisions, assets and risk directly. The instinct to ask “what happens if the institution behind this changes its mind?” is becoming a default rather than an afterthought. ' +
       'This worldview blends self-reliance with a sharpening read of incentives. You tend to value rules that can’t be bent for the powerful, scarcity as a real constraint that gives things meaning, and decentralization as a source of resilience. You’re not fully outside the conventional system, but you’re deliberately reducing your dependence on it and building the skills and habits that independence requires. ' +
-      'Your strengths are responsibility, resilience and follow-through. You take ownership of outcomes rather than outsourcing them, you plan over longer horizons, and you’re willing to do the unglamorous work that self-custody demands. People in this band often combine practical competence with a principled streak — they want both to understand the system and to be less captured by it. ' +
-      'The tendency to watch for is the cost of going it alone before the skills are fully in place: self-custody concentrates responsibility as well as control, and mistakes land squarely on you. There can also be a pull toward over-correcting — treating all intermediaries as adversaries when some are genuinely useful tools. Framed as a worldview rather than a verdict, your profile suggests someone in active transition: past simple trust in institutions, not yet a fully self-sufficient builder, and growing steadily toward the latter.',
+      'Your strengths are responsibility, resilience and follow-through. You take ownership of outcomes rather than outsourcing them, you plan over longer horizons, and you’re willing to do the unglamorous work that self-custody demands. People in this band often combine practical competence with a principled streak. They want both to understand the system and to be less captured by it. ' +
+      'The tendency to watch for is the cost of going it alone before the skills are fully in place: self-custody concentrates responsibility as well as control, and mistakes land squarely on you. There can also be a pull toward over-correcting, treating all intermediaries as adversaries when some are genuinely useful tools. Framed as a worldview rather than a verdict, your profile suggests someone in active transition: past simple trust in institutions, not yet a fully self-sufficient builder, and growing steadily toward the latter.',
     money: {
       savings: 'A long-horizon saver building independent reserves; you increasingly prefer assets you can hold and verify yourself.',
       risk: 'You accept personal responsibility for risk and tolerate friction to keep control.',
-      trust: 'Trust is earned and verified — you default to skepticism of distant intermediaries.',
+      trust: 'Trust is earned and verified: you default to skepticism of distant intermediaries.',
       ownership: 'Shifting deliberately toward self-custody and direct, disintermediated ownership.'
     },
     strengths: ['Takes direct ownership of outcomes', 'Long-horizon, resilience-oriented planning', 'Sharpening read of incentives and risk', 'Willing to do the work independence requires'],
-    blindspots: ['Self-custody concentrates responsibility — mistakes land on you', 'Can over-correct and reject genuinely useful intermediaries', 'Skill gaps may lag ambition during the transition', 'Independence can edge toward unnecessary isolation'],
+    blindspots: ['Self-custody concentrates responsibility, so mistakes land on you', 'Can over-correct and reject genuinely useful intermediaries', 'Skill gaps may lag ambition during the transition', 'Independence can edge toward unnecessary isolation'],
     path: 'You are trending toward the Bitcoin Maximalist Archetype as your self-custody skills and principled conviction consolidate.'
   },
   {
     min: 71, max: 85, name: 'Bitcoin Maximalist Archetype', subtitle: 'The Self-Sovereign Builder',
     overview:
-      'Your responses describe a self-sovereign builder — someone whose worldview is strongly organised around personal control, fixed and predictable rules, hard scarcity, long-term thinking and a deep skepticism of concentrated power. You don’t just prefer independence; you build for it. You tend to design your life and decisions so that you depend as little as possible on the goodwill of institutions, and so that the systems you rely on are resilient, verifiable and hard to capture. ' +
-      'This is a coherent, principled worldview with a strong incentive lens. You instinctively ask who controls a system, how its rules can change, and who benefits when they do. You value delayed gratification and stewardship, often with an eye on generations beyond your own. Scarcity, to you, isn’t a problem to engineer away — it’s the very thing that anchors value and disciplines decisions. You treat self-custody and personal responsibility as defaults, not options. ' +
-      'Your strengths are conviction, foresight and structural thinking. You plan over long horizons, you’re hard to mislead with good intentions unbacked by good incentives, and you build things meant to last. You tend to be self-reliant without being passive — actively constructing the independence others only talk about. ' +
-      'The tendency worth watching is the shadow side of strong conviction: certainty can harden into rigidity, and a sharp skepticism of institutions can become a blanket rejection that misses cases where coordination genuinely helps. Strongly held worldviews also filter information, making disconfirming evidence easy to dismiss. None of this makes the orientation wrong — the BAI presents it as one powerful way of seeing the world, with real strengths and real blind spots. Your growth edge is holding the conviction while keeping the door open to nuance, and to the people and tools that don’t fit the frame.',
+      'Your responses describe a self-sovereign builder: someone whose worldview is strongly organised around personal control, fixed and predictable rules, hard scarcity, long-term thinking and a deep skepticism of concentrated power. You don’t just prefer independence; you build for it. You tend to design your life and decisions so that you depend as little as possible on the goodwill of institutions, and so that the systems you rely on are resilient, verifiable and hard to capture. ' +
+      'This is a coherent, principled worldview with a strong incentive lens. You instinctively ask who controls a system, how its rules can change, and who benefits when they do. You value delayed gratification and stewardship, often with an eye on generations beyond your own. Scarcity, to you, isn’t a problem to engineer away. It’s the very thing that anchors value and disciplines decisions. You treat self-custody and personal responsibility as defaults, not options. ' +
+      'Your strengths are conviction, foresight and structural thinking. You plan over long horizons, you’re hard to mislead with good intentions unbacked by good incentives, and you build things meant to last. You tend to be self-reliant without being passive, actively constructing the independence others only talk about. ' +
+      'The tendency worth watching is the shadow side of strong conviction: certainty can harden into rigidity, and a sharp skepticism of institutions can become a blanket rejection that misses cases where coordination genuinely helps. Strongly held worldviews also filter information, making disconfirming evidence easy to dismiss. None of this makes the orientation wrong. The BAI presents it as one powerful way of seeing the world, with real strengths and real blind spots. Your growth edge is holding the conviction while keeping the door open to nuance, and to the people and tools that don’t fit the frame.',
     money: {
       savings: 'A committed long-term saver in scarce, self-custodied assets; low time preference drives steady accumulation.',
       risk: 'You accept full personal responsibility and prize verifiability over convenience.',
-      trust: 'Minimise-trust by default — you rely on rules and verification, not institutions’ goodwill.',
+      trust: 'Minimise-trust by default: you rely on rules and verification, not institutions’ goodwill.',
       ownership: 'Strong preference for direct self-custody and assets you fully control.'
     },
     strengths: ['Deep conviction paired with long-horizon foresight', 'Reads incentives and structural risk instinctively', 'Builds resilient, hard-to-capture systems', 'Self-reliant and stewardship-minded across generations'],
     blindspots: ['Conviction can harden into rigidity', 'Blanket institutional rejection misses useful coordination', 'Strong priors filter out disconfirming evidence', 'Self-sufficiency can undervalue collaboration'],
-    path: 'At the far end you trend toward the Sovereign Architect Archetype — moving from building for yourself to designing systems others can use.'
+    path: 'At the far end you trend toward the Sovereign Architect Archetype, moving from building for yourself to designing systems others can use.'
   },
   {
     min: 86, max: 100, name: 'Sovereign Architect Archetype', subtitle: 'The System Designer',
     overview:
-      'Your responses place you at the far end of the index — a system designer whose worldview is unusually coherent across every dimension the BAI measures. Low time preference, a strong preference for fixed rules over discretion, deep skepticism of concentrated power, respect for hard scarcity, a sovereignty-first stance, multi-generational thinking, faith in decentralization and a reflexive incentive lens all reinforce one another. You don’t just operate inside systems or opt out of them — you think about how systems themselves should be built. ' +
+      'Your responses place you at the far end of the index: a system designer whose worldview is unusually coherent across every dimension the BAI measures. Low time preference, a strong preference for fixed rules over discretion, deep skepticism of concentrated power, respect for hard scarcity, a sovereignty-first stance, multi-generational thinking, faith in decentralization and a reflexive incentive lens all reinforce one another. You don’t just operate inside systems or opt out of them. You think about how systems themselves should be built. ' +
       'This is an architect’s orientation. You tend to reason from first principles and second-order effects, asking not only what a rule does but what behaviour it incentivises and how it will be gamed over time. You design for the case where the people running a system are not benevolent, preferring structures that work regardless of who holds the keys. Stewardship across generations is a natural frame for you, and you’re comfortable accepting near-term friction for long-term, structural soundness. ' +
       'Your strengths are rare: principled consistency, foresight, and the ability to see whole systems and their failure modes at once. You can hold a long time horizon and a hard-nosed view of incentives simultaneously, which makes you effective at building things meant to outlast their builders. ' +
-      'The very coherence that is your strength is also the tendency to watch. A worldview this internally consistent can become a closed loop — elegant, self-confirming and resistant to evidence that doesn’t fit. Designing for adversarial conditions can tip into assuming bad faith everywhere, and first-principles confidence can underweight messy, local, human realities that don’t reduce to clean incentives. The BAI offers this as a worldview, not a verdict: a powerful lens with characteristic blind spots. Your growth edge is to keep the architectural clarity while staying genuinely open to the parts of the world your model doesn’t yet capture.',
+      'The very coherence that is your strength is also the tendency to watch. A worldview this internally consistent can become a closed loop: elegant, self-confirming and resistant to evidence that doesn’t fit. Designing for adversarial conditions can tip into assuming bad faith everywhere, and first-principles confidence can underweight messy, local, human realities that don’t reduce to clean incentives. The BAI offers this as a worldview, not a verdict: a powerful lens with characteristic blind spots. Your growth edge is to keep the architectural clarity while staying genuinely open to the parts of the world your model doesn’t yet capture.',
     money: {
       savings: 'A first-principles long-term allocator; you structure savings around scarcity, self-custody and durability across decades.',
       risk: 'You design for adversarial conditions and accept full responsibility by default.',
-      trust: 'Trust-minimised by design — you build for the case where no party can be assumed benevolent.',
+      trust: 'Trust-minimised by design: you build for the case where no party can be assumed benevolent.',
       ownership: 'Total preference for direct, verifiable self-custody and systems you control end to end.'
     },
     strengths: ['Reasons from first principles and second-order effects', 'Designs systems that work regardless of who runs them', 'Exceptional long-horizon and structural foresight', 'Principled consistency across every dimension'],
     blindspots: ['Internal coherence can become a closed, self-confirming loop', 'Adversarial design can assume bad faith everywhere', 'May underweight messy, local human realities', 'Hard to update when evidence contradicts the model'],
-    path: 'This is the index’s far pole. Development here is depth rather than direction — refining the model while keeping it open to what it doesn’t yet capture.'
+    path: 'This is the index’s far pole. Development here is depth rather than direction: refining the model while keeping it open to what it doesn’t yet capture.'
   }
 ];
 
@@ -262,7 +262,7 @@ const tierText = (dim, avg) => (avg >= 5.0 ? dim.high : avg >= 3.5 ? dim.mid : d
 // with its own scoring; we keep the >5.5 threshold but use the correct label.
 function modifiersFor(means) {
   const out = [];
-  if (means[0] > 6.0) out.push({ name: 'High Future Orientation', why: 'An especially low time preference — long-term outcomes dominate your choices.' });
+  if (means[0] > 6.0) out.push({ name: 'High Future Orientation', why: 'An especially low time preference: long-term outcomes dominate your choices.' });
   if (means[4] > 6.0) out.push({ name: 'Strong Sovereignty Drive', why: 'A pronounced pull toward direct control, self-custody and personal responsibility.' });
   if (means[2] > 5.5) out.push({ name: 'High Institutional Skepticism', why: 'A strong wariness of central institutions and how their power and incentives evolve over time.' });
   if (means[6] > 6.0) out.push({ name: 'Decentralization Preference', why: 'A clear preference for local, decentralized problem-solving over central coordination.' });
@@ -303,7 +303,7 @@ function dimensionRows(means) {
 }
 
 function modifierBlock(mods) {
-  if (!mods.length) return '<p class="report-empty">No secondary modifiers were triggered — your dimension scores sit below the threshold levels.</p>';
+  if (!mods.length) return '<p class="report-empty">No secondary modifiers were triggered. Your dimension scores sit below the threshold levels.</p>';
   return mods.map((m) => `<div class="modifier"><span class="modifier-chip">${m.name}</span><p class="modifier-why">${m.why}</p></div>`).join('');
 }
 
@@ -316,7 +316,7 @@ function buildReport(bai, arch, means, mods) {
       <p class="eyebrow">Bitcoin Alignment Index</p>
       <div class="score">${bai}<span class="score-suffix">/100</span></div>
       <div class="spectrum"><div class="spectrum-bar"></div><div class="spectrum-marker" style="left:${bai}%"></div></div>
-      <div class="spectrum-ends"><span>Fiat · Institutional</span><span>Sovereign · Bitcoin</span></div>
+      <div class="spectrum-ends"><span>Fiat and institutional</span><span>Sovereign and Bitcoin</span></div>
       <p class="band-title">${a.name}</p>
       <p class="archetype-subtitle">“${a.subtitle}”</p>
 
@@ -334,10 +334,10 @@ function buildReport(bai, arch, means, mods) {
       <div class="report-section"><h3>Likely development path</h3><p class="report-prose">${a.path}</p></div>
 
       <p class="disclaimer">
-        The BAI is a reflective, <strong>for-fun</strong> map of worldview tendencies — how you lean on
+        The BAI is a reflective, <strong>for-fun</strong> map of worldview tendencies: how you lean on
         time, trust, scarcity, sovereignty and systems. It is <strong>not</strong> a Bitcoin-knowledge test,
         a financial recommendation, or a judgement: no archetype is better or worse than another. Results are
-        leanings, not objective truths. Everything is computed on your device — we only store the email you choose to share.
+        leanings, not objective truths. Everything is computed on your device. We only store the email you choose to share.
       </p>
       <button id="retake" class="primary-btn">Take it again</button>
       <button id="home" class="secondary-btn">All tests</button>
@@ -347,9 +347,9 @@ function buildReport(bai, arch, means, mods) {
 export const baiTest = {
   id: 'bai',
   title: 'Bitcoin Alignment Index',
-  tagline: 'How you lean on time, trust, scarcity & sovereignty — not a knowledge test.',
+  tagline: 'How you lean on time, trust, scarcity and sovereignty. Not a knowledge test.',
   badge: 'Worldview',
-  meta: `${QUESTIONS.length} questions · ~9 min`,
+  meta: `${QUESTIONS.length} questions, about 9 minutes`,
 
   build() {
     const timeline = [
@@ -358,7 +358,7 @@ export const baiTest = {
         stimulus: `<div class="screen info">
           <h2>Bitcoin Alignment Index</h2>
           <p>${QUESTIONS.length} statements about how you naturally think about time, trust, scarcity, responsibility, family, decentralization and systems.</p>
-          <p>There are no right or wrong answers, and <strong>no Bitcoin knowledge is needed</strong> — it measures worldview alignment, not expertise. Answer on a 1–7 scale with your honest first instinct.</p>
+          <p>There are no right or wrong answers, and <strong>no Bitcoin knowledge is needed</strong>. It measures worldview alignment, not expertise. Answer on a 1–7 scale with your honest first instinct.</p>
         </div>`,
         choices: ['Start'],
         button_html: (choice) => `<button class="primary-btn">${choice}</button>`,

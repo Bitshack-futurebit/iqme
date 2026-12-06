@@ -9,6 +9,14 @@
   --hover: #243349;
   --danger: #f87171;
   --radius: 12px;
+  /* Type scale. At most 3 of these on any one phone screen (375x812):
+     display = the home h1 (the results screens use the big score as their display instead),
+     heading = h2 and the question text, body = paragraphs, bold card titles, buttons, inputs,
+     small = labels, meta, notes, footer. */
+  --fs-display: 30px;
+  --fs-heading: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
   color-scheme: dark;
 }
 
@@ -38,6 +46,7 @@ html, body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+button, input, select, textarea { font-family: inherit; }
 
 /* ---- jsPsych structural rules (we don't load jspsych.css; these replace what we use) ---- */
 .jspsych-display-element { color: var(--text); width: 100%; }
@@ -56,18 +65,20 @@ html, body {
   border-bottom: 1px solid var(--surface-2);
   color: var(--muted);
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: var(--fs-small);
 }
 #jspsych-progressbar-inner { background: var(--accent); height: 8px; border-radius: 999px; }
 #jspsych-progressbar-outer { background: var(--surface-2); border-radius: 999px; overflow: hidden; }
 
 /* ---- Screens ---- */
 .screen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-.screen h1 { font-size: 30px; margin: 4px 0; }
-.screen h2 { font-size: 22px; margin: 4px 0; }
-.screen p { font-size: 16px; line-height: 1.5; color: var(--text); margin: 0; max-width: 42ch; }
-.screen .note { color: var(--muted); font-size: 14px; }
-.prompt { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
+.screen h1 { font-size: var(--fs-display); margin: 4px 0; }
+.screen h2 { font-size: var(--fs-heading); margin: 4px 0; }
+/* :where() keeps this default at element weight, so classed paragraphs below (.sub, .disclaimer,
+   .q-text, ...) get their own size and colour instead of being overridden by it. */
+:where(.screen) p { font-size: var(--fs-body); line-height: 1.5; color: var(--text); margin: 0; max-width: 42ch; }
+.screen .note { color: var(--muted); font-size: var(--fs-small); }
+.prompt { color: var(--muted); font-size: var(--fs-body); margin-bottom: 4px; }
 
 /* ---- Matrix puzzle ---- */
 .matrix { width: 100%; max-width: 360px; color: var(--text); margin: 4px auto 16px; }
@@ -98,8 +109,9 @@ html, body {
 /* Same side padding as the test screens (#jspsych-content), so the cards don't touch the edges. */
 .home { gap: 18px; padding: 24px 18px calc(28px + env(safe-area-inset-bottom)); }
 .home-head { text-align: center; }
-.home-head h1 { font-size: 32px; margin: 8px 0 4px; }
-.home-foot { color: var(--muted); font-size: 13px; text-align: center; max-width: 38ch; }
+.home-head h1 { font-size: var(--fs-display); margin: 8px 0 4px; }
+.home-head .sub { font-size: var(--fs-body); }
+.home-foot { color: var(--muted); font-size: var(--fs-small); text-align: center; max-width: 38ch; }
 
 .test-list { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 440px; }
 .test-card {
@@ -121,11 +133,11 @@ html, body {
 .test-card:hover { border-color: var(--accent); }
 .test-card:active { transform: scale(0.99); }
 .test-card-main { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
-.test-card-title { font-size: 17px; font-weight: 600; }
-.test-card-tagline { font-size: 14px; color: var(--muted); }
-.test-card-meta { font-size: 12px; color: var(--muted); opacity: 0.8; margin-top: 2px; }
+.test-card-title { font-size: var(--fs-body); font-weight: 600; }
+.test-card-tagline { font-size: var(--fs-small); color: var(--muted); }
+.test-card-meta { font-size: var(--fs-small); color: var(--muted); opacity: 0.8; margin-top: 2px; }
 .test-badge {
-  font-size: 11px;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--accent);
   border: 1px solid var(--accent);
@@ -133,7 +145,6 @@ html, body {
   padding: 3px 8px;
   white-space: nowrap;
 }
-.test-card-go { color: var(--accent); font-size: 20px; }
 
 /* Sun/moon switch on the home screen: shows the mode it switches to. */
 .theme-toggle {
@@ -166,7 +177,7 @@ html, body {
   color: var(--accent-ink);
   border: none;
   border-radius: var(--radius);
-  font-size: 17px;
+  font-size: var(--fs-body);
   font-weight: 600;
   padding: 0 22px;
   min-height: 52px;
@@ -185,7 +196,7 @@ html, body {
   color: var(--muted);
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
-  font-size: 15px;
+  font-size: var(--fs-body);
   font-weight: 500;
   padding: 0 20px;
   min-height: 48px;
@@ -200,15 +211,15 @@ html, body {
 
 /* ---- Likert question (Worldview test) ---- */
 .question { gap: 6px; }
-.q-num { color: var(--muted); font-size: 13px; letter-spacing: .04em; }
-.q-text { font-size: 19px; line-height: 1.45; font-weight: 500; margin: 4px 0 14px; max-width: 34ch; }
+.q-num { color: var(--muted); font-size: var(--fs-small); letter-spacing: .04em; }
+.q-text { font-size: var(--fs-heading); line-height: 1.45; font-weight: 500; margin: 4px 0 14px; max-width: 34ch; }
 .likert-btn {
   appearance: none;
   background: var(--surface);
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
   color: var(--text);
-  font-size: 16px;
+  font-size: var(--fs-body);
   padding: 0 18px;
   min-height: 52px;
   width: 100%;
@@ -220,9 +231,12 @@ html, body {
 }
 .likert-btn:hover { border-color: var(--accent); background: var(--hover); }
 .likert-btn:active { transform: scale(0.99); }
+/* The 1-7 number in front of each Bitcoin Alignment Index answer. */
+.likert-num { color: var(--muted); font-weight: 600; margin-right: 10px; }
 
 /* ---- Worldview spectrum ---- */
-.band-title { font-size: 20px; font-weight: 600; margin: 2px 0; }
+/* Body size, ranked by weight: on the results screens the score is the one big size. */
+.band-title { font-size: var(--fs-body); font-weight: 600; margin: 2px 0; }
 .spectrum { position: relative; width: 100%; max-width: 460px; margin: 12px 0 6px; }
 .spectrum-bar {
   height: 12px;
@@ -245,14 +259,14 @@ html, body {
   width: 100%;
   max-width: 460px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-small);
   margin-bottom: 6px;
 }
-.band-blurb { font-size: 15px; line-height: 1.5; color: var(--text); max-width: 40ch; }
+.band-blurb { font-size: var(--fs-body); line-height: 1.5; color: var(--text); max-width: 40ch; }
 
 /* ---- Email gate ---- */
 .gate { gap: 10px; }
-.gate-sub { color: var(--muted); font-size: 15px; max-width: 34ch; }
+.gate-sub { color: var(--muted); font-size: var(--fs-body); max-width: 34ch; }
 .email-form {
   display: flex;
   flex-direction: column;
@@ -267,7 +281,7 @@ html, body {
   border: 2px solid var(--surface-2);
   border-radius: var(--radius);
   color: var(--text);
-  font-size: 16px; /* 16px keeps iOS from zooming the form on focus */
+  font-size: var(--fs-body); /* 16px keeps iOS from zooming the form on focus */
   padding: 0 16px;
   min-height: 52px;
   width: 100%;
@@ -276,7 +290,7 @@ html, body {
 .email-input::placeholder { color: var(--muted); }
 .email-input:focus { outline: none; border-color: var(--accent); }
 .email-form .primary-btn { width: 100%; min-width: 0; margin-top: 0; }
-.gate-error { color: var(--danger); font-size: 14px; margin: 0; }
+.gate-error { color: var(--danger); font-size: var(--fs-small); margin: 0; }
 /* Honeypot: pulled off-screen (not display:none, which some bots skip) and out of tab order. */
 .hp-field {
   position: absolute;
@@ -286,7 +300,7 @@ html, body {
   opacity: 0;
   pointer-events: none;
 }
-.consent { color: var(--muted); font-size: 12px; max-width: 36ch; line-height: 1.5; }
+.consent { color: var(--muted); font-size: var(--fs-small); max-width: 36ch; line-height: 1.5; }
 
 /* Anchors styled as primary buttons (e.g. "Open in Lightning wallet"). */
 a.primary-btn { text-decoration: none; }
@@ -311,11 +325,10 @@ a.primary-btn { text-decoration: none; }
 }
 .gate-option:hover { border-color: var(--accent); }
 .gate-option:active { transform: scale(0.99); }
-.gate-option-icon { font-size: 24px; line-height: 1; }
+.gate-option-icon { width: 24px; height: 24px; flex: none; color: var(--accent); }
 .gate-option-main { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
-.gate-option-title { font-size: 17px; font-weight: 600; }
-.gate-option-desc { font-size: 14px; color: var(--muted); }
-.gate-option-go { color: var(--accent); font-size: 20px; }
+.gate-option-title { font-size: var(--fs-body); font-weight: 600; }
+.gate-option-desc { font-size: var(--fs-small); color: var(--muted); }
 
 /* Back / continue controls on the sub-screens */
 .gate-back {
@@ -324,7 +337,7 @@ a.primary-btn { text-decoration: none; }
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-small);
   padding: 6px 2px;
   min-height: 44px;
   cursor: pointer;
@@ -335,7 +348,7 @@ a.primary-btn { text-decoration: none; }
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--fs-small);
   min-height: 44px;
   margin-top: 4px;
   cursor: pointer;
@@ -353,7 +366,7 @@ a.primary-btn { text-decoration: none; }
 .qr-img { width: 216px; height: 216px; display: block; image-rendering: pixelated; }
 .ln-address {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 14px;
+  font-size: var(--fs-small);
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--surface-2);
@@ -369,7 +382,7 @@ a.primary-btn { text-decoration: none; }
   color: var(--accent);
   border: 1px solid var(--accent);
   border-radius: var(--radius);
-  font-size: 15px;
+  font-size: var(--fs-body);
   font-weight: 600;
   padding: 0 20px;
   min-height: 48px;
@@ -384,20 +397,21 @@ a.primary-btn { text-decoration: none; }
 
 /* ---- Results ---- */
 .results { gap: 6px; }
-.eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.eyebrow { color: var(--muted); font-size: var(--fs-small); }
+/* The results screens' display size (they have no h1). */
 .score { font-size: 68px; font-weight: 700; line-height: 1; color: var(--accent); }
-.sub { color: var(--muted); font-size: 14px; }
+.sub { color: var(--muted); font-size: var(--fs-small); }
 .curve { width: 100%; max-width: 460px; height: 200px; margin: 8px 0; }
 .stats { display: flex; gap: 28px; margin: 4px 0 10px; }
 .stats div { display: flex; flex-direction: column; }
-.stat-num { font-size: 22px; font-weight: 600; }
-.stat-lbl { font-size: 13px; color: var(--muted); }
+.stat-num { font-size: var(--fs-body); font-weight: 700; }
+.stat-lbl { font-size: var(--fs-small); color: var(--muted); }
 .disclaimer {
   background: var(--surface);
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: var(--fs-small);
   color: var(--muted);
   line-height: 1.5;
 }
@@ -405,8 +419,8 @@ a.primary-btn { text-decoration: none; }
 
 /* ---- BAI report ---- */
 .bai-report { gap: 8px; }
-.score-suffix { font-size: 24px; font-weight: 600; color: var(--muted); }
-.archetype-subtitle { color: var(--muted); font-size: 15px; font-style: italic; margin: 0 0 4px; }
+.score-suffix { font-size: var(--fs-body); font-weight: 600; color: var(--muted); }
+.archetype-subtitle { color: var(--muted); font-size: var(--fs-body); font-style: italic; margin: 0 0 4px; }
 .report-section {
   width: 100%;
   max-width: 560px;
@@ -416,22 +430,22 @@ a.primary-btn { text-decoration: none; }
   margin-top: 8px;
 }
 .report-section h3 {
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 600;
   margin: 0 0 10px;
   letter-spacing: .01em;
 }
-.report-prose { font-size: 15px; line-height: 1.6; color: var(--text); margin: 0 0 10px; }
+.report-prose { font-size: var(--fs-body); line-height: 1.6; color: var(--text); margin: 0 0 10px; }
 .report-prose:last-child { margin-bottom: 0; }
 .report-prose strong { color: var(--text); }
-.report-empty { font-size: 14px; color: var(--muted); }
+.report-empty { font-size: var(--fs-body); color: var(--muted); }
 .report-list { margin: 0; padding-left: 18px; }
-.report-list li { font-size: 15px; line-height: 1.55; color: var(--text); margin-bottom: 6px; }
+.report-list li { font-size: var(--fs-body); line-height: 1.55; color: var(--text); margin-bottom: 6px; }
 
 .dim-row { margin-bottom: 16px; }
 .dim-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.dim-name { font-size: 14px; font-weight: 500; }
-.dim-val { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.dim-name { font-size: var(--fs-small); font-weight: 600; }
+.dim-val { font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
 .dim-bar {
   height: 8px;
   border-radius: 999px;
@@ -444,7 +458,7 @@ a.primary-btn { text-decoration: none; }
   border-radius: 999px;
   background: linear-gradient(90deg, #f59e0b 0%, var(--accent) 100%);
 }
-.dim-interp { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; }
+.dim-interp { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); margin: 0; }
 
 .modifier { margin-bottom: 12px; }
 .modifier-chip {
@@ -454,7 +468,7 @@ a.primary-btn { text-decoration: none; }
   color: var(--text);
   border-radius: 999px;
   padding: 4px 12px;
-  font-size: 13px;
+  font-size: var(--fs-small);
   font-weight: 600;
 }
-.modifier-why { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 6px 0 0; }
+.modifier-why { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); margin: 6px 0 0; }

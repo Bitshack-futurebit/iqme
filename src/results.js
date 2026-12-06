@@ -57,7 +57,7 @@ function drawBellCurve(canvas, iq, ciLow, ciHigh) {
   ctx.lineTo(cssW - padX, baseY);
   ctx.stroke();
   ctx.fillStyle = '#64748b';
-  ctx.font = '12px system-ui, sans-serif';
+  ctx.font = '14px system-ui, sans-serif'; // the page's small size (style.css --fs-small)
   ctx.textAlign = 'center';
   [70, 85, 100, 115, 130].forEach((v) => ctx.fillText(String(v), xFor(v), baseY + 18));
 
@@ -90,9 +90,9 @@ export function renderResults(result, nav) {
         <div><span class="stat-num">~${percentile}%</span><span class="stat-lbl">percentile</span></div>
       </div>
       <p class="disclaimer">
-        This is a <strong>for-fun estimate</strong> from a short visual reasoning task — not a
+        This is a <strong>for-fun estimate</strong> from a short visual reasoning task, not a
         validated or clinical IQ measurement. A real score needs a larger, normed item set and a
-        representative comparison sample. Your score stays on your device — we only store
+        representative comparison sample. Your score stays on your device. We only store
         the email address you choose to share.
       </p>
       <button id="retake" class="primary-btn">Take it again</button>

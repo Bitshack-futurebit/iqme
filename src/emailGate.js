@@ -68,7 +68,7 @@ export function showEmailForm(testTitle, onDone, onBack) {
   const app = document.getElementById('app');
   app.innerHTML = `
     <section class="screen gate">
-      <button class="gate-back" type="button">← Other options</button>
+      <button class="gate-back" type="button">Back to all options</button>
       <h2>Get it by email</h2>
       <p class="gate-sub">Enter your email and we'll unlock your score on the next screen.</p>
       <form id="gate-form" class="email-form" novalidate>
@@ -94,7 +94,7 @@ export function showEmailForm(testTitle, onDone, onBack) {
         <p id="gate-error" class="gate-error" role="alert" hidden></p>
         <button type="submit" class="primary-btn">Reveal my score</button>
       </form>
-      <p class="consent">We'll email you occasionally about new tests. No spam — unsubscribe anytime.</p>
+      <p class="consent">We'll email you occasionally about new tests. No spam, and you can unsubscribe anytime.</p>
     </section>`;
 
   const form = document.getElementById('gate-form');

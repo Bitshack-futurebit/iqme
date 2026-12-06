@@ -26,6 +26,7 @@ function launchTest(testId) {
   const jsPsych = initJsPsych({
     display_element: 'app',
     show_progress_bar: true,
+    message_progress_bar: 'Progress', // jsPsych's default label is "Completion Progress"
     auto_update_progress_bar: true,
     on_finish: () => {
       // Reveal the score, then offer (optional) sharing.
