@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'IQme — Matrix Reasoning',
+        name: 'IQme: quick tests that work offline',
         short_name: 'IQme',
-        description: 'A brief visual matrix-reasoning estimate. Works offline.',
+        description: 'Matrix Reasoning, Worldview Compass and Bitcoin Alignment Index. Works offline.',
         theme_color: '#0f172a',
         background_color: '#0f172a',
         display: 'standalone',
