@@ -1,0 +1,26 @@
+# IQme
+
+> IQme is a free web app of quick tests that run in the browser and keep working offline once loaded. It is for education and entertainment: the tests are not clinical assessments, and the matrix test gives a brief, for-fun estimate, not a validated IQ score.
+
+There are no accounts. Answers and scores stay on the player's device; the only thing sent anywhere is an email address a player chooses to give.
+
+The whole app lives at one address, https://iqme.bitshack.co.za/. Its home screen lists the tests; a test runs on the same page.
+
+## Tests
+
+- Matrix Reasoning (IQ-style): spot the hidden rule and complete each grid of shapes. About 12 minutes.
+- Worldview Compass (values): where you sit between rules and decentralization on one side, and discretion and central management on the other. About 6 minutes.
+- Bitcoin Alignment Index (worldview): how you lean on time, trust, scarcity and sovereignty. Not a knowledge test. About 9 minutes.
+
+## Seeing a result
+
+After a test the player picks one way to unlock the score: donate any amount over Lightning (unlocks every result from then on), share the app (unlocks that one result), or get it by email (unlocks every result from then on).
+
+## For AI agents
+
+- This file is also the markdown answer for https://iqme.bitshack.co.za/ when asked with `Accept: text/markdown`. The tests themselves need a browser.
+
+## Optional
+
+- [Built by BitShack Dev](https://bitshack.co.za/dev/): the studio that made IQme
+- [BitShack](https://bitshack.co.za/): its other apps

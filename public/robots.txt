@@ -1,5 +1,8 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Email sign-up endpoint, not a page.
 Disallow: /save-email.php
+
+Sitemap: https://iqme.bitshack.co.za/sitemap.xml
